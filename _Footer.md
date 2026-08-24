@@ -1,11 +1,10 @@
----
+<hr>
 
 <p align="center">
+<strong>KlassFile</strong><br>
 <sub>
-<strong>KlassFile</strong>
-&nbsp;•&nbsp;
-<a href="https://github.com/RafaPear/KlassFile">Repository</a>
-&nbsp;•&nbsp;
-<a href="https://github.com/RafaPear">Rafael Pereira</a>
+<a href="https://github.com/RafaPear/KlassFile">🔗 Repositório</a>
+&nbsp;&nbsp;
+<a href="https://github.com/RafaPear">👤 Rafael Pereira</a>
 </sub>
 </p>
