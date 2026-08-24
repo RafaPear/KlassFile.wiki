@@ -97,7 +97,7 @@ KlassFile exposes the complete conditional-branch families used by the JVM `if*`
 
 Every branch receives a `LabelRef`. Create one with `val target by label()`, emit `goto(target)` or an `if*` instruction, then emit `target.bind()` at its destination. The [control-flow chapter](control-flow-and-arrays.md#low-level-branches) shows the exact stack requirements and the comparison sugar built on top of these functions.
 
-Other low-level instruction families currently exposed include local loads/stores, numeric and bitwise arithmetic, casts, `instanceof`, object creation, array creation/access, field access, every invocation kind (`virtual`, `interface`, `static`, and `special`), and the JVM stack-rearrangement instructions. Each API is documented with its required stack shape in [References and operand stack](references-and-stack.md).
+Other low-level instruction families currently exposed include local loads/stores, numeric and bitwise arithmetic, casts, `instanceof`, object creation, array creation/access, field access, every invocation kind (`virtual`, `interface`, `static`, and `special`), and the JVM stack-rearrangement instructions. Each API is documented with its required stack shape in [References and operand stack](References-and-operand-stack.md).
 
 ## Calls and objects
 
