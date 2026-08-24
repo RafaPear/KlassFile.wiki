@@ -1,5 +1,3 @@
-# Builders and scopes
-
 KlassFile is a nested Kotlin DSL. Every block changes the receiver—the object whose functions are available inside that block. This is why `field`, `param`, and `ldc` are available in different places.
 
 ```text
