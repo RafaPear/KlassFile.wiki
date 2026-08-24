@@ -1,6 +1,6 @@
 # Wiki
 
-* [Home](KlassFile.md)
+* [Home](Home.md)
 * [Getting started](Getting-Started.md)
 * [Builders and scopes](Builders-and-Scopes.md)
 * [Classes, fields, and methods](Classes,-fields,-and-methods.md)
