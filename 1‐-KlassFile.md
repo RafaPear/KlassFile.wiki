@@ -26,7 +26,7 @@ KlassFile is not a Kotlin compiler, and it does not parse or transform existing 
 ## Documentation
 
 - [Getting started](getting-started.md)
-- [Builders and scopes](builders-and-scopes.md)
+- [Builders and scopes](builders-and-scopes)
 - [Classes, fields, and methods](classes-and-members.md)
 - [Types and member references](types-and-references.md)
 - [References and operand stack](references-and-stack.md)
