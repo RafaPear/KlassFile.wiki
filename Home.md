@@ -1,3 +1,5 @@
+# KlassFile
+
 KlassFile is a Kotlin DSL for **generating** JVM class files with Java's `java.lang.classfile` API.
 
 It provides Kotlin-friendly builders for classes, fields, methods, parameters, local variables, control flow, and common bytecode instructions. Reified type parameters and `KlassDesc` values let most code use Kotlin types instead of handwritten JVM descriptors.
