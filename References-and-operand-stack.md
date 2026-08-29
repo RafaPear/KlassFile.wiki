@@ -30,17 +30,17 @@ The second form accepts `OrderedRef<T>` only, so it cannot directly copy a field
 
 ## Stack effect reference
 
-| API | Required stack before | Stack after | Notes |
-|---|---|---|---|
-| `ldc(value)` | `[]` | `[value]` | Supports `String`, `Int`, `Long`, `Float`, and `Double`; other uses load a class literal. |
-| `nullValue()` | `[]` | `[null]` | Emits `aconst_null`. |
-| `load(ref)` | `[]` | `[ref value]` | `ref` must be a `ParamRef` or `LocalRef`. |
-| `store(ref)` | `[value]` | `[]` | `ref` must be a `ParamRef` or `LocalRef`; type must match. |
-| `loadReceiver()` | `[]` | `[this]` | Only available in an instance method. |
-| `ret()` | `[result]` or `[]` | unreachable | A non-`Unit` method needs its declared result on top; `Unit` needs no value. |
-| `pop()` | `[category-1 value]` | `[]` | A category-1 value is anything except `Long`/`Double`. |
-| `pop2()` | `[Long]`, `[Double]`, or `[a, b]` | `[]` | The two-value form needs two category-1 values. |
-| `dup()` | `[category-1 value]` | `[value, value]` | The `dupX*` and `dup2X*` variants are also available. |
+| API              | Required stack before             | Stack after      | Notes                                                                                     |
+|------------------|-----------------------------------|------------------|-------------------------------------------------------------------------------------------|
+| `ldc(value)`     | `[]`                              | `[value]`        | Supports `String`, `Int`, `Long`, `Float`, and `Double`; other uses load a class literal. |
+| `nullValue()`    | `[]`                              | `[null]`         | Emits `aconst_null`.                                                                      |
+| `load(ref)`      | `[]`                              | `[ref value]`    | `ref` must be a `ParamRef` or `LocalRef`.                                                 |
+| `store(ref)`     | `[value]`                         | `[]`             | `ref` must be a `ParamRef` or `LocalRef`; type must match.                                |
+| `loadReceiver()` | `[]`                              | `[this]`         | Only available in an instance method.                                                     |
+| `ret()`          | `[result]` or `[]`                | unreachable      | A non-`Unit` method needs its declared result on top; `Unit` needs no value.              |
+| `pop()`          | `[category-1 value]`              | `[]`             | A category-1 value is anything except `Long`/`Double`.                                    |
+| `pop2()`         | `[Long]`, `[Double]`, or `[a, b]` | `[]`             | The two-value form needs two category-1 values.                                           |
+| `dup()`          | `[category-1 value]`              | `[value, value]` | The `dupX*` and `dup2X*` variants are also available.                                     |
 
 At the end of a reachable `code` scope, the tracked stack must be empty and at least one `ret()` must have been emitted.
 
@@ -56,12 +56,12 @@ putThisField(count) { ldc(10) }
 
 The lower-level forms require these stack shapes:
 
-| API | Required stack before | Stack after |
-|---|---|---|
-| `getStatic(ref)` | `[]` | `[value]` |
-| `putStatic(ref)` | `[value]` | `[]` |
-| `getField(ref)` | `[receiver]` | `[value]` |
-| `putField(ref)` | `[receiver, value]` | `[]` |
+| API              | Required stack before | Stack after |
+|------------------|-----------------------|-------------|
+| `getStatic(ref)` | `[]`                  | `[value]`   |
+| `putStatic(ref)` | `[value]`             | `[]`        |
+| `getField(ref)`  | `[receiver]`          | `[value]`   |
+| `putField(ref)`  | `[receiver, value]`   | `[]`        |
 
 `getField(name, owner, type)` and `putField(name, owner, type)` accept metadata directly; the `FieldRef` overloads are preferable because they retain the correct owner and type.
 
@@ -69,10 +69,10 @@ The lower-level forms require these stack shapes:
 
 For a `MethodRef` with parameters `(A, B)`:
 
-| Invocation kind | Required stack before | Stack after |
-|---|---|---|
-| Instance (`invokeVirtual`, `invokeInterface`, `invokeSpecial`) | `[receiver, A, B]` | `[result]`, or `[]` for `Unit` |
-| Static (`invokeStatic`) | `[A, B]` | `[result]`, or `[]` for `Unit` |
+| Invocation kind                                                | Required stack before | Stack after                    |
+|----------------------------------------------------------------|-----------------------|--------------------------------|
+| Instance (`invokeVirtual`, `invokeInterface`, `invokeSpecial`) | `[receiver, A, B]`    | `[result]`, or `[]` for `Unit` |
+| Static (`invokeStatic`)                                        | `[A, B]`              | `[result]`, or `[]` for `Unit` |
 
 `invokeMethod(ref)` selects an opcode from the reference, but it does **not** push the receiver or arguments. Push them first:
 

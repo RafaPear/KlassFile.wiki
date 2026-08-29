@@ -6,14 +6,14 @@ The low-level instruction APIs map closely to JVM operations. They are not an in
 
 The higher-level DSL is built from those same primitives:
 
-| Higher-level helper | Composes low-level operations such as |
-|---|---|
-| `if_(condition) { body }` | labels, `goto`, label binding, and a conditional branch |
-| `while_(condition) do_ { body }` | labels, conditional branch, `goto` |
-| `for_(range) do_ { body }` | local initialization, comparisons, labels, `inc`, `goto` |
-| `getter(field)` / `setter(field)` | receiver load, field access, parameter load, `ret` |
-| `instantiate<T>()` | `new`, `dup`, constructor resolution, `invokespecial` |
-| `putThisField(field) { ... }` | `loadReceiver`, value generation, `putfield` |
+| Higher-level helper               | Composes low-level operations such as                    |
+|-----------------------------------|----------------------------------------------------------|
+| `if_(condition) { body }`         | labels, `goto`, label binding, and a conditional branch  |
+| `while_(condition) do_ { body }`  | labels, conditional branch, `goto`                       |
+| `for_(range) do_ { body }`        | local initialization, comparisons, labels, `inc`, `goto` |
+| `getter(field)` / `setter(field)` | receiver load, field access, parameter load, `ret`       |
+| `instantiate<T>()`                | `new`, `dup`, constructor resolution, `invokespecial`    |
+| `putThisField(field) { ... }`     | `loadReceiver`, value generation, `putfield`             |
 
 Choose the high-level form for the common case. Use low-level operations when you need an exact bytecode shape, a custom branch layout, or explicit stack manipulation.
 
@@ -58,14 +58,14 @@ Most operations have an overload that first loads two references, for example `a
 
 ### Numeric instruction matrix
 
-| API | Required stack before (bottom → top) | Result | Supported types |
-|---|---|---|---|
-| `add`, `sub`, `mul`, `div`, `rem` | `[left, right]` | `[result]` | matching `Int`, `Long`, `Float`, or `Double` |
-| `neg` | `[value]` | `[result]` | `Int`, `Long`, `Float`, or `Double` |
-| `shl`, `shr`, `uShr` | `[value, shift]` | `[result]` | `Int` or `Long` value; `Int` shift |
-| `and`, `or`, `xor` | `[left, right]` | `[result]` | matching `Int` or `Long` |
-| `convert<T>()` | `[value]` | `[converted value]` | numeric conversions implemented by the JVM instruction set |
-| `cmp` | `[left, right]` | `[Int]` | matching `Long`, `Float`, or `Double` |
+| API                               | Required stack before (bottom → top) | Result              | Supported types                                            |
+|-----------------------------------|--------------------------------------|---------------------|------------------------------------------------------------|
+| `add`, `sub`, `mul`, `div`, `rem` | `[left, right]`                      | `[result]`          | matching `Int`, `Long`, `Float`, or `Double`               |
+| `neg`                             | `[value]`                            | `[result]`          | `Int`, `Long`, `Float`, or `Double`                        |
+| `shl`, `shr`, `uShr`              | `[value, shift]`                     | `[result]`          | `Int` or `Long` value; `Int` shift                         |
+| `and`, `or`, `xor`                | `[left, right]`                      | `[result]`          | matching `Int` or `Long`                                   |
+| `convert<T>()`                    | `[value]`                            | `[converted value]` | numeric conversions implemented by the JVM instruction set |
+| `cmp`                             | `[left, right]`                      | `[Int]`             | matching `Long`, `Float`, or `Double`                      |
 
 `add(a, b)`, `sub(a, b)`, `mul(a, b)`, `div(a, b)`, `rem(a, b)`, `shl(a, b)`, `shr(a, b)`, `uShr(a, b)`, `and(a, b)`, `or(a, b)`, `xor(a, b)`, and `cmp(a, b)` load both `TypedRef` arguments before running the stack form. A `TypedRef` can be a parameter, local, or field. The shift helpers also provide `shl(a, shift: Int)`, `shr(a, shift: Int)`, and `uShr(a, shift: Int)`.
 
@@ -88,12 +88,12 @@ Lower-level alternatives are `getField`, `putField`, `getStatic`, and `putStatic
 
 KlassFile exposes the complete conditional-branch families used by the JVM `if*` instructions:
 
-| JVM family | KlassFile functions | Stack operands |
-|---|---|---|
-| zero comparison | `ifEq`, `ifNe`, `ifLt`, `ifLe`, `ifGt`, `ifGe` | one `int`-category value |
-| integer comparison | `ifICmpEq`, `ifICmpNe`, `ifICmpLt`, `ifICmpLe`, `ifICmpGt`, `ifICmpGe` | two `int`-category values |
-| reference comparison | `ifACmpEq`, `ifACmpNe` | two references |
-| null comparison | `ifNull`, `ifNonNull` | one reference |
+| JVM family           | KlassFile functions                                                    | Stack operands            |
+|----------------------|------------------------------------------------------------------------|---------------------------|
+| zero comparison      | `ifEq`, `ifNe`, `ifLt`, `ifLe`, `ifGt`, `ifGe`                         | one `int`-category value  |
+| integer comparison   | `ifICmpEq`, `ifICmpNe`, `ifICmpLt`, `ifICmpLe`, `ifICmpGt`, `ifICmpGe` | two `int`-category values |
+| reference comparison | `ifACmpEq`, `ifACmpNe`                                                 | two references            |
+| null comparison      | `ifNull`, `ifNonNull`                                                  | one reference             |
 
 Every branch receives a `LabelRef`. Create one with `val target by label()`, emit `goto(target)` or an `if*` instruction, then emit `target.bind()` at its destination. The [control-flow chapter](control-flow-and-arrays.md#low-level-branches) shows the exact stack requirements and the comparison sugar built on top of these functions.
 
@@ -112,14 +112,14 @@ invokeMethod(existingMethod)
 
 ### Object and reference operations
 
-| API | Required stack before | Stack after | Notes |
-|---|---|---|---|
-| `new(type)` | `[]` | `[uninitialized object]` | Explicit `KlassDesc` form. |
-| `instantiate<T> { ... }` | `[constructor arguments]` | `[object]` | The lambda provides constructor parameter types; it does not load argument values. |
-| `checkCast<T>()` | `[reference]` | `[reference as T]` | Runtime JVM cast. |
-| `instanceOf<T>()` | `[reference]` | `[Int]` | JVM boolean result is tracked as `Int`. |
-| `newArray<T>()` | `[Int size]` | `[T array]` | Creates a one-dimensional array. |
-| `newMultiArray(...)` | — | — | Declared but currently throws `NotImplementedError`. |
+| API                      | Required stack before     | Stack after              | Notes                                                                              |
+|--------------------------|---------------------------|--------------------------|------------------------------------------------------------------------------------|
+| `new(type)`              | `[]`                      | `[uninitialized object]` | Explicit `KlassDesc` form.                                                         |
+| `instantiate<T> { ... }` | `[constructor arguments]` | `[object]`               | The lambda provides constructor parameter types; it does not load argument values. |
+| `checkCast<T>()`         | `[reference]`             | `[reference as T]`       | Runtime JVM cast.                                                                  |
+| `instanceOf<T>()`        | `[reference]`             | `[Int]`                  | JVM boolean result is tracked as `Int`.                                            |
+| `newArray<T>()`          | `[Int size]`              | `[T array]`              | Creates a one-dimensional array.                                                   |
+| `newMultiArray(...)`     | —                         | —                        | Declared but currently throws `NotImplementedError`.                               |
 
 `new(type)` is intentionally lower level: it leaves an uninitialized reference on the stack. In normal code, prefer `instantiate` so that the required `dup` and constructor invocation are emitted for you.
 

@@ -28,14 +28,14 @@ The reified DSL APIs require `T : Any`; nullable types need an explicit `KType`-
 
 There is no single “reference” accepted everywhere. This table is the practical guide:
 
-| Reference | Describes | Created by | Use it with | Do not use it with |
-|---|---|---|---|---|
-| `ParamRef<T>` | A method parameter in a local slot | `val x by param<T>()`, `defineParam` | `load`, `store`, `inc`, comparisons, ranges, array indexing, arithmetic helpers | Declaration after `code {}` |
-| `LocalRef<T>` | A local variable in a local slot | `val x by local<T>()`, `defineLocal` | `load`, `store`, `inc`, comparisons, ranges, array indexing, arithmetic helpers | `load` before initialization |
-| `ParamRef.ReceiverRef<T>` | The implicit `this` parameter | `receiver()` / `loadReceiver()` | Field and instance-call setup | Static-only logic |
-| `FieldRef<O, T>` | A generated instance/static field | `field<T>()`, `defineField` | `field.load()`, `field.store {}`, `getField`, `putField`, arithmetic helpers | `load(field)`, ranges, or array-indexing sugar |
-| `MethodRef<O, R>` | A method or constructor signature | `method`, `defineMethod`, `constructor`, `findMethod` | `invokeMethod`, `invokeVirtual`, `invokeInterface`, `invokeStatic`, `invokeSpecial` | `load` or arithmetic helpers |
-| `LabelRef` | A branch destination | `val target by label()`, `defineLabel` | `goto`, `if*`, `if_`, loop builders | Any value-producing operation |
+| Reference                 | Describes                          | Created by                                            | Use it with                                                                         | Do not use it with                             |
+|---------------------------|------------------------------------|-------------------------------------------------------|-------------------------------------------------------------------------------------|------------------------------------------------|
+| `ParamRef<T>`             | A method parameter in a local slot | `val x by param<T>()`, `defineParam`                  | `load`, `store`, `inc`, comparisons, ranges, array indexing, arithmetic helpers     | Declaration after `code {}`                    |
+| `LocalRef<T>`             | A local variable in a local slot   | `val x by local<T>()`, `defineLocal`                  | `load`, `store`, `inc`, comparisons, ranges, array indexing, arithmetic helpers     | `load` before initialization                   |
+| `ParamRef.ReceiverRef<T>` | The implicit `this` parameter      | `receiver()` / `loadReceiver()`                       | Field and instance-call setup                                                       | Static-only logic                              |
+| `FieldRef<O, T>`          | A generated instance/static field  | `field<T>()`, `defineField`                           | `field.load()`, `field.store {}`, `getField`, `putField`, arithmetic helpers        | `load(field)`, ranges, or array-indexing sugar |
+| `MethodRef<O, R>`         | A method or constructor signature  | `method`, `defineMethod`, `constructor`, `findMethod` | `invokeMethod`, `invokeVirtual`, `invokeInterface`, `invokeStatic`, `invokeSpecial` | `load` or arithmetic helpers                   |
+| `LabelRef`                | A branch destination               | `val target by label()`, `defineLabel`                | `goto`, `if*`, `if_`, loop builders                                                 | Any value-producing operation                  |
 
 ## `TypedRef` versus `OrderedRef`
 

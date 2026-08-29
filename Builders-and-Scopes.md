@@ -1,15 +1,15 @@
 KlassFile is a nested Kotlin DSL. Every block changes the receiver—the object whose functions are available inside that block. This is why `field`, `param`, and `ldc` are available in different places.
 
-```text
-klassFile<T>(name) {                    KlassFileBuilder<T>
-    access { ... }                       ClassFlagsScope
-    field<Int> { ... }                   FieldFlagsScope
+```kotlin
+klassFile<T>(name) {                     // KlassFileBuilder<T>
+    access { ... }                       // ClassFlagsScope
+    field<Int> { ... }                   // FieldFlagsScope
 
-    defineMethod<Int>("sum") {          MethodScope<T, Int>
+    defineMethod<Int>("sum") {           // MethodScope<T, Int>
         param<Int>()
-        access { ... }                   MethodFlagsScope
+        access { ... }                   // MethodFlagsScope
 
-        code {                           CodeScope<T, Int>
+        code {                           // CodeScope<T, Int>
             local<Int>()
             ldc(1)
             ret()

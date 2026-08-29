@@ -51,12 +51,12 @@ Every jump to the same label must leave a compatible stack shape. KlassFile vali
 
 Use these when the comparison sugar is insufficient. Every function branches to the supplied `LabelRef` when the test succeeds and consumes its operands:
 
-| API family | Required stack before | Accepted values |
-|---|---|---|
-| `ifEq`, `ifNe`, `ifLt`, `ifLe`, `ifGt`, `ifGe` | `[int]` | JVM `int` category |
-| `ifICmpEq`, `ifICmpNe`, `ifICmpLt`, `ifICmpLe`, `ifICmpGt`, `ifICmpGe` | `[left, right]` | two JVM `int`-category values |
-| `ifACmpEq`, `ifACmpNe` | `[left, right]` | two references |
-| `ifNull`, `ifNonNull` | `[reference]` | one reference |
+| API family                                                             | Required stack before | Accepted values               |
+|------------------------------------------------------------------------|-----------------------|-------------------------------|
+| `ifEq`, `ifNe`, `ifLt`, `ifLe`, `ifGt`, `ifGe`                         | `[int]`               | JVM `int` category            |
+| `ifICmpEq`, `ifICmpNe`, `ifICmpLt`, `ifICmpLe`, `ifICmpGt`, `ifICmpGe` | `[left, right]`       | two JVM `int`-category values |
+| `ifACmpEq`, `ifACmpNe`                                                 | `[left, right]`       | two references                |
+| `ifNull`, `ifNonNull`                                                  | `[reference]`         | one reference                 |
 
 `ifCmpEq` and `ifCmpNe` choose the integer or reference variant from the tracked stack types. `ifCmpLt`, `ifCmpLe`, `ifCmpGt`, and `ifCmpGe` only permit integer values. `ifCmpNull` and `ifCmpNonNull` only permit references.
 
@@ -120,15 +120,15 @@ for_(0 until limit) do_ { i ->
 
 The range overloads accept these endpoint combinations, where a reference must be `ParamRef<Int>` or `LocalRef<Int>`:
 
-| Range expression | Meaning |
-|---|---|
-| `start..endRef` | inclusive literal start and reference end |
-| `start until endRef` | exclusive literal start and reference end |
-| `startRef..end` | inclusive reference start and literal end |
-| `startRef until end` | exclusive reference start and literal end |
-| `startRef..endRef` | inclusive reference endpoints |
-| `startRef until endRef` | exclusive reference endpoints |
-| `IntRange` such as `0..10` | inclusive literal endpoints |
+| Range expression           | Meaning                                   |
+|----------------------------|-------------------------------------------|
+| `start..endRef`            | inclusive literal start and reference end |
+| `start until endRef`       | exclusive literal start and reference end |
+| `startRef..end`            | inclusive reference start and literal end |
+| `startRef until end`       | exclusive reference start and literal end |
+| `startRef..endRef`         | inclusive reference endpoints             |
+| `startRef until endRef`    | exclusive reference endpoints             |
+| `IntRange` such as `0..10` | inclusive literal endpoints               |
 
 `IntRange` cannot express a runtime endpoint. For a runtime endpoint, use `0 until limit` or another `CustomRange` form. `for_` does not accept an `IntProgression` such as `10 downTo 0` or a Kotlin `step`; customize the incrementor instead:
 
@@ -164,12 +164,12 @@ values[index] = 10
 
 Array indexing operators are defined on `OrderedRef`, so the array must be a parameter or local. A field that holds an array must be loaded explicitly first and then handled with `arrayLoad` or `arrayStore`.
 
-| API | Required stack before (bottom → top) | Stack after |
-|---|---|---|
-| `arrayLength()` | `[array]` | `[Int]` |
-| `arrayLoad()` | `[array, index]` | `[element]` |
-| `arrayStore()` | `[array, index, value]` | `[]` |
-| `newArray<T>()` | `[Int size]` | `[T array]` |
+| API             | Required stack before (bottom → top) | Stack after |
+|-----------------|--------------------------------------|-------------|
+| `arrayLength()` | `[array]`                            | `[Int]`     |
+| `arrayLoad()`   | `[array, index]`                     | `[element]` |
+| `arrayStore()`  | `[array, index, value]`              | `[]`        |
+| `newArray<T>()` | `[Int size]`                         | `[T array]` |
 
 `arrayLoad` and `arrayStore` require an `Int` index. `arrayStore` checks that the value's tracked type equals the array element type. `newArray<T>()` creates a one-dimensional array; `newMultiArray` exists but is not implemented.
 
